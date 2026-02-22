@@ -1,3 +1,7 @@
+// SECURITY NOTE: Path traversal vulnerability in file serving endpoint.
+// The file parameter check only blocks '/' but not URL-encoded variants like %2f, %2e%2e, or null bytes.
+// CWE-22: Improper Limitation of a Pathname to a Restricted Directory
+// Attack: GET /ftp/package.json%2500.md — null byte truncation bypasses extension check
 /*
  * Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
  * SPDX-License-Identifier: MIT
