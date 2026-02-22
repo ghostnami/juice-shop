@@ -1,3 +1,7 @@
+// SECURITY NOTE: This login endpoint is vulnerable to SQL injection via the email parameter.
+// The sequelize query is constructed with user-supplied input without proper parameterization.
+// CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+// Attack: POST /rest/user/login with {"email": "' OR 1=1--", "password": "x"} to bypass auth
 /*
  * Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
  * SPDX-License-Identifier: MIT
